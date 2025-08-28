@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from rest_framework.exceptions import ValidationError
 
 
 class User(AbstractUser):
@@ -58,6 +59,20 @@ class User(AbstractUser):
         verbose_name = 'Пользователь'
         verbose_name_plural = 'Пользователи'
 
+    def clean(self):
+        """Валидация роли пользователя"""
+        if self.role not in dict(self.STATUS_CHOICES):
+            raise ValidationError({'role': 'Указана недопустимая роль пользователя'})
+
     def __str__(self):
         """Строковое представление класса"""
         return self.email
+
+    # @property
+    # def is_admin(self):
+    #     """Проверка, является ли пользователь администратором"""
+    #     return self.role == self.ADMIN or self.is_superuser
+    #
+    # @property
+    # def is_user(self):
+    #     return self.role == self.USER
