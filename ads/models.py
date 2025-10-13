@@ -1,8 +1,9 @@
-from django.core.validators import MinValueValidator
 from django.db import models
+
 
 class Ad(models.Model):
     """Класс модели объявления"""
+
     title = models.CharField(
         max_length=150,
         verbose_name='Название товара',
@@ -17,7 +18,6 @@ class Ad(models.Model):
     description = models.TextField(
         verbose_name='Описание товара',
         help_text='Введите описание товара',
-        validators=[MinValueValidator(0)],
         blank=True,
         null=True,
     )
@@ -28,7 +28,7 @@ class Ad(models.Model):
         help_text='Укажите автора объявления',
         blank=True,
         null=True,
-        related_name='ads'
+        related_name='ads',
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
@@ -41,6 +41,7 @@ class Ad(models.Model):
 
     class Meta:
         """Meta класс, который задает конфигурационные параметры"""
+
         verbose_name = 'Объявление'
         verbose_name_plural = 'Объявления'
         ordering = ['-created_at']
@@ -48,6 +49,7 @@ class Ad(models.Model):
 
 class Review(models.Model):
     """Класс модели отзыва"""
+
     text = models.TextField(
         verbose_name='Текст отзыва',
         help_text='Введите текст отзыва',
@@ -83,6 +85,7 @@ class Review(models.Model):
 
     class Meta:
         """Meta класс, который задает конфигурационные параметры"""
+
         verbose_name = 'Отзыв'
         verbose_name_plural = 'Отзывы'
         ordering = ['-created_at']
